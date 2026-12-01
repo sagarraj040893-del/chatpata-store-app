@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Chatpata Store</title>
+  <title>Chatpata Store Stock Manager</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#e85b15">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
@@ -11,13 +12,15 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
       height: 100%;
       overflow: hidden;
       background: #f4f4f4;
     }
     iframe {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       border: none;
@@ -25,11 +28,17 @@
   </style>
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js');
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
     }
   </script>
 </head>
 <body>
-  <iframe src="https://script.google.com/macros/s/AKfycbzjMs9MqGTidAB9wBLWyHGvofkrEJsU4SzwnfJLhF2lavYFiQcnPFOO0CsC1HU-nbRHJw/exec"></iframe>
+  <iframe
+    src="https://script.google.com/macros/s/AKfycbzjMs9MqGTidAB9wBLWyHGvofkrEJsU4SzwnfJLhF2lavYFiQcnPFOO0CsC1HU-nbRHJw/exec"
+    allow="camera; microphone"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
 </body>
 </html>
