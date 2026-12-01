@@ -64,10 +64,20 @@
     }
   </style>
   <script>
+    const APP_URL = "https://script.google.com/macros/s/AKfycbzjMs9MqGTidAB9wBLWyHGvofkrEJsU4SzwnfJLhF2lavYFiQcnPFOO0CsC1HU-nbRHJw/exec";
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js').catch(function () {});
       });
+    }
+
+    const isInstalledApp =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+
+    if (isInstalledApp) {
+      window.location.replace(APP_URL);
     }
   </script>
 </head>
