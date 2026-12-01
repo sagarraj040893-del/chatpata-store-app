@@ -66,14 +66,14 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js').catch(function () {});
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
       });
     }
   </script>
 </head>
 <body>
   <div class="box">
-    <img src="icon.png" alt="Chatpata Store">
+    <img src="icon.png" alt="Chatpata Store" onerror="this.style.display='none'">
     <h2>Chatpata Store Stock Manager</h2>
     <p>Install this app from Chrome's menu, then tap below to open Stock IN / Stock OUT.</p>
     <a class="btn" href="https://script.google.com/macros/s/AKfycbzjMs9MqGTidAB9wBLWyHGvofkrEJsU4SzwnfJLhF2lavYFiQcnPFOO0CsC1HU-nbRHJw/exec">Open App Now</a>
